@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043357-F532-LiuPoweredBinaryRenyiMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each binary probability $x\\in[0,1]$ and positive finite real order $\\alpha$, let $H_\\alpha^R(x)$ be the binary Rényi entropy, with its Shannon value at order one:\n$$\nH_\\alpha^R(x)=\\begin{cases}\n\\dfrac{\\ln(x^\\alpha+(1-x)^\\alpha)}{1-\\alpha},&\\alpha\\ne1,\\\\\n-x\\ln x-(1-x)\\ln(1-x),&\\alpha=1.\n\\end{cases}\n$$\nDefine\n$$F_\\alpha(x)=\\left(\\frac{H_\\alpha^R(x)}{\\ln 2}\\right)^{2/\\alpha}.$$\nIs $\\alpha\\mapsto F_\\alpha(x)$ nondecreasing for every fixed $x\\in[0,1]$? Equivalently, determine whether\n$$\\forall x\\in[0,1],\\quad\\forall 0<a<b,\\qquad F_a(x)\\le F_b(x).$$",
+          "title": "Liu’s monotonicity question for powered binary Rényi entropy",
+          "value": "The proposed monotonicity would compare the powered binary Rényi entropies at every pair of positive finite orders and generalize the comparison with order two used in the rank-two quantum entropy hardness reductions. A refutation identifies a limitation of this proposed strengthening."
+        },
+        "zh": {
+          "statement": "对每个二元概率 $x\\in[0,1]$ 及正的有限实数阶数 $\\alpha$，定义二元 Rényi 熵 $H_\\alpha^R(x)$，并在一阶取 Shannon 熵：\n$$\nH_\\alpha^R(x)=\\begin{cases}\n\\dfrac{\\ln(x^\\alpha+(1-x)^\\alpha)}{1-\\alpha},&\\alpha\\ne1,\\\\\n-x\\ln x-(1-x)\\ln(1-x),&\\alpha=1.\n\\end{cases}\n$$\n令\n$$F_\\alpha(x)=\\left(\\frac{H_\\alpha^R(x)}{\\ln 2}\\right)^{2/\\alpha}.$$\n对于每个固定的 $x\\in[0,1]$，函数 $\\alpha\\mapsto F_\\alpha(x)$ 是否单调不减？等价地，判断下述命题是否成立：\n$$\\forall x\\in[0,1],\\quad\\forall 0<a<b,\\qquad F_a(x)\\le F_b(x).$$",
+          "title": "Liu 的二元 Rényi 熵归一化幂的单调性问题",
+          "value": "这一单调性若成立，将比较任意两个正的有限阶数下的二元 Rényi 熵归一化幂，并推广秩二量子熵计算困难性归约所用的二阶比较不等式。否证则揭示该推广的局限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yupan Liu"
+        ],
+        "locator": "§1.4(b), printed p. 7 (PDF p. 9), the question beginning “Can the inequalities in Table 2 be tightened?” and specifically the proposed monotonicity. Definition 2.1, printed p. 8 (PDF p. 10), gives the binary Rényi entropy and its order-one limit. Theorem 3.5, printed p. 12 (PDF p. 14), is the comparison with order two.",
+        "path": "README.md",
+        "prior_credit": "Liu proposes the monotonicity in §1.4(b), supported there by numerical evidence, and proves the comparison with order two in Theorem 3.5. TrureTuring’s fixed Lean declaration D5.S3.Entropy.RenyiCombining.BinaryRenyiPowerMonotonicityRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7 refutes the universal monotonicity assertion on the positive orders distinct from one, using x = 1/17 and the orders 1/4 and 1/2. The restriction is sufficient to refute the assertion with the Shannon extension in Definition 2.1.",
+        "revision": "800b7099e7e548df87237ca11848c83509ba5161",
+        "sha256": "c5fe22791611c21ca589e995bce157093eead8f689322ebb22ae610b22f80242"
+      },
+      "state": "preparing",
+      "target_digest": "8e5b9d8ff3186aa412b22a22e526c1ae8b11b06a0d2551ae82aa2e999d0aae62"
+    }
+  }
 }
