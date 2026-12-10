@@ -24,6 +24,30 @@
           "value": "这一单调性若成立，将比较任意两个正的有限阶数下的二元 Rényi 熵归一化幂，并推广秩二量子熵计算困难性归约所用的二阶比较不等式。否证则揭示该推广的局限。"
         }
       },
+      "review": {
+        "boundary_cases": "The Shannon limit at order one is Real.binEntropy x. Both probability endpoints remain admissible, with zero entropy and powered value. Identical orders yield reflexive inequalities.",
+        "correspondence": {
+          "conclusion": "The quantified inequality compares the powered values in the direction F_a(x) ≤ F_b(x), which is exactly the nondecreasing assertion.",
+          "correspondence": "The decoded English and Chinese statements and the frozen manuscript agree with the paper and Lean. The quantified variables, Shannon branch, normalization, exponent and inequality direction correspond explicitly.",
+          "definitions": "Definition 2.1 on printed page 8 gives ln(x^alpha+(1−x)^alpha)/(1−alpha) and its Shannon limit at order one. The two Lean definitions implement that entropy and its normalized power.",
+          "hypotheses": "The probability x ranges over the closed real unit interval. Real a and b satisfy 0<a<b, hence both are strictly positive finite orders. Order one is included through the Shannon branch.",
+          "reviewer": "site-review-T_xPmxtHtZ_XG-cYK9SNYkGwkCObmLNskBQ3BkwW8J0",
+          "scope": "This target formalizes the specific monotonicity proposed in §1.4(b). The general question of improving Table 2 inequalities has broader scope. The fixed TrureTuring refutation on orders distinct from one implies the negation of the target.",
+          "source_statement": "Liu, arXiv:2601.03734v2, §1.4(b), printed page 7 (PDF page 9), asks whether (H^R_alpha(x)/ln(2))^(2/alpha) is monotonically nondecreasing in alpha for all fixed x in [0,1]."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses Real.log, Real.binEntropy, real powers and Set.Icc. The separate solution imports the fixed TrureTuring disproof at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "domains": "The probability is a real number in Set.Icc 0 1, while a and b are finite reals with 0<a<b. The expression’s positive finite order range excludes zero and infinity.",
+        "evidence": {
+          "audit_sha256": "ab213151d7068209f9e163d0e884d2c55dda44510845d505d9eec7064625af37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d3e0bc70ae8882e44a3bf035472c241c9948fe2694a2393b6bfa6152c954c5c"
+        },
+        "nonvacuity": "Distinct positive orders and interior probabilities exist. The upstream witness lies at x=1/17 and 0<1/4<1/2, with both orders distinct from one.",
+        "preparer": "site-publication-800b7099e7e548df87237ca11848c83509ba5161",
+        "reviewer": "site-review-T_xPmxtHtZ_XG-cYK9SNYkGwkCObmLNskBQ3BkwW8J0",
+        "source_sha256": "c5fe22791611c21ca589e995bce157093eead8f689322ebb22ae610b22f80242",
+        "target_digest": "8e5b9d8ff3186aa412b22a22e526c1ae8b11b06a0d2551ae82aa2e999d0aae62"
+      },
       "source": {
         "authors": [
           "Yupan Liu"
@@ -34,7 +58,7 @@
         "revision": "800b7099e7e548df87237ca11848c83509ba5161",
         "sha256": "c5fe22791611c21ca589e995bce157093eead8f689322ebb22ae610b22f80242"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e5b9d8ff3186aa412b22a22e526c1ae8b11b06a0d2551ae82aa2e999d0aae62"
     }
   }

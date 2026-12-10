@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each binary probability $x\\in[0,1]$ and positive finite real order $\\alpha$",
+      "id": "domain",
+      "lean_fragment": "∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ a b : ℝ,\n    0 < a → a < b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH_\\alpha^R(x)=\\begin{cases}\n\\dfrac{\\ln(x^\\alpha+(1-x)^\\alpha)}{1-\\alpha},&\\alpha\\ne1,\\\\\n-x\\ln x-(1-x)\\ln(1-x),&\\alpha=1.\n\\end{cases}\n$$",
+      "id": "entropy-definition",
+      "lean_fragment": "noncomputable def liuBinaryRenyiEntropy (alpha x : ℝ) : ℝ :=\n  if alpha = 1 then Real.binEntropy x\n  else (1 / (1 - alpha)) * Real.log (x ^ alpha + (1 - x) ^ alpha)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F_\\alpha(x)=\\left(\\frac{H_\\alpha^R(x)}{\\ln 2}\\right)^{2/\\alpha}.$$",
+      "id": "powered-entropy",
+      "lean_fragment": "noncomputable def liuPoweredBinaryRenyiEntropy (alpha x : ℝ) : ℝ :=\n  (liuBinaryRenyiEntropy alpha x / Real.log 2) ^ (2 / alpha)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\alpha\\mapsto F_\\alpha(x)$ nondecreasing for every fixed $x\\in[0,1]$? Equivalently, determine whether\n$$\\forall x\\in[0,1],\\quad\\forall 0<a<b,\\qquad F_a(x)\\le F_b(x).$$",
+      "id": "nondecreasing-assertion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ a b : ℝ,\n    0 < a → a < b →\n      liuPoweredBinaryRenyiEntropy a x ≤ liuPoweredBinaryRenyiEntropy b x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All logarithms are natural. Powers with real exponents are real powers. The orders $a,b,\\alpha$ are finite positive real numbers, including order $1$ with its Shannon limiting definition. Both probability endpoints are included, with $0\\ln 0=0$ and $0^\\alpha=0$ for $\\alpha>0$.",
+      "id": "boundary-conventions",
+      "lean_fragment": "noncomputable def liuBinaryRenyiEntropy (alpha x : ℝ) : ℝ :=\n  if alpha = 1 then Real.binEntropy x\n  else (1 / (1 - alpha)) * Real.log (x ^ alpha + (1 - x) ^ alpha)\n\nnoncomputable def liuPoweredBinaryRenyiEntropy (alpha x : ℝ) : ℝ :=\n  (liuBinaryRenyiEntropy alpha x / Real.log 2) ^ (2 / alpha)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-800b7099e7e548df87237ca11848c83509ba5161",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full affirmative monotonicity assertion with the Shannon value at order one and the complete closed probability interval. The fixed TrureTuring counterexample applies to its negation.",
+      "credit": "Yupan Liu poses the question in arXiv:2601.03734v2, §1.4(b), gives the entropy and order-one limit in Definition 2.1, and proves the order-two comparison in Theorem 3.5. The fixed TrureTuring theorem receives credit for the disproof.",
+      "motivation": "The comparison with order two underlies reductions for the computational hardness of estimating quantum entropies of rank-two states. Liu asks whether the normalized powered binary Rényi entropy is nondecreasing across all positive finite orders.",
+      "statement": "For each binary probability $x\\in[0,1]$ and positive finite real order $\\alpha$, let $H_\\alpha^R(x)$ be the binary Rényi entropy, with its Shannon value at order one:\n$$\nH_\\alpha^R(x)=\\begin{cases}\n\\dfrac{\\ln(x^\\alpha+(1-x)^\\alpha)}{1-\\alpha},&\\alpha\\ne1,\\\\\n-x\\ln x-(1-x)\\ln(1-x),&\\alpha=1.\n\\end{cases}\n$$\nDefine\n$$F_\\alpha(x)=\\left(\\frac{H_\\alpha^R(x)}{\\ln 2}\\right)^{2/\\alpha}.$$\nIs $\\alpha\\mapsto F_\\alpha(x)$ nondecreasing for every fixed $x\\in[0,1]$? Equivalently, determine whether\n$$\\forall x\\in[0,1],\\quad\\forall 0<a<b,\\qquad F_a(x)\\le F_b(x).$$",
+      "title": "Liu’s monotonicity question for powered binary Rényi entropy"
+    },
+    "zh": {
+      "contribution": "Lean 目标完整表达所有二元概率和正有限阶数上的单调不减断言，包含一阶 Shannon 延拓及区间端点。已有固定 TrureTuring 反例适用于该断言的否定。",
+      "credit": "Yupan Liu 在 arXiv:2601.03734v2 第 1.4(b) 节提出问题，定义 2.1 给出熵及一阶极限，定理 3.5 给出与二阶的比较。后续固定 Lean 否证归功于 TrureTuring。",
+      "motivation": "二阶熵的比较不等式用于秩二量子态熵估计的计算困难性归约。Liu 在第 1.4(b) 节询问归一化幂是否在所有正有限阶数上单调不减。",
+      "statement": "对每个二元概率 $x\\in[0,1]$ 及正的有限实数阶数 $\\alpha$，定义二元 Rényi 熵 $H_\\alpha^R(x)$，并在一阶取 Shannon 熵：\n$$\nH_\\alpha^R(x)=\\begin{cases}\n\\dfrac{\\ln(x^\\alpha+(1-x)^\\alpha)}{1-\\alpha},&\\alpha\\ne1,\\\\\n-x\\ln x-(1-x)\\ln(1-x),&\\alpha=1.\n\\end{cases}\n$$\n令\n$$F_\\alpha(x)=\\left(\\frac{H_\\alpha^R(x)}{\\ln 2}\\right)^{2/\\alpha}.$$\n对于每个固定的 $x\\in[0,1]$，函数 $\\alpha\\mapsto F_\\alpha(x)$ 是否单调不减？等价地，判断下述命题是否成立：\n$$\\forall x\\in[0,1],\\quad\\forall 0<a<b,\\qquad F_a(x)\\le F_b(x).$$",
+      "title": "Liu 的二元 Rényi 熵归一化幂的单调性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043357-F532-LiuPoweredBinaryRenyiMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The Shannon limit at order one is Real.binEntropy x. Both probability endpoints remain admissible, with zero entropy and powered value. Identical orders yield reflexive inequalities.",
+    "correspondence": {
+      "conclusion": "The quantified inequality compares the powered values in the direction F_a(x) ≤ F_b(x), which is exactly the nondecreasing assertion.",
+      "correspondence": "The decoded English and Chinese statements and the frozen manuscript agree with the paper and Lean. The quantified variables, Shannon branch, normalization, exponent and inequality direction correspond explicitly.",
+      "definitions": "Definition 2.1 on printed page 8 gives ln(x^alpha+(1−x)^alpha)/(1−alpha) and its Shannon limit at order one. The two Lean definitions implement that entropy and its normalized power.",
+      "hypotheses": "The probability x ranges over the closed real unit interval. Real a and b satisfy 0<a<b, hence both are strictly positive finite orders. Order one is included through the Shannon branch.",
+      "reviewer": "site-review-T_xPmxtHtZ_XG-cYK9SNYkGwkCObmLNskBQ3BkwW8J0",
+      "scope": "This target formalizes the specific monotonicity proposed in §1.4(b). The general question of improving Table 2 inequalities has broader scope. The fixed TrureTuring refutation on orders distinct from one implies the negation of the target.",
+      "source_statement": "Liu, arXiv:2601.03734v2, §1.4(b), printed page 7 (PDF page 9), asks whether (H^R_alpha(x)/ln(2))^(2/alpha) is monotonically nondecreasing in alpha for all fixed x in [0,1]."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses Real.log, Real.binEntropy, real powers and Set.Icc. The separate solution imports the fixed TrureTuring disproof at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "domains": "The probability is a real number in Set.Icc 0 1, while a and b are finite reals with 0<a<b. The expression’s positive finite order range excludes zero and infinity.",
+    "nonvacuity": "Distinct positive orders and interior probabilities exist. The upstream witness lies at x=1/17 and 0<1/4<1/2, with both orders distinct from one.",
+    "preparer": "site-publication-800b7099e7e548df87237ca11848c83509ba5161",
+    "reviewer": "site-review-T_xPmxtHtZ_XG-cYK9SNYkGwkCObmLNskBQ3BkwW8J0",
+    "source_sha256": "c5fe22791611c21ca589e995bce157093eead8f689322ebb22ae610b22f80242",
+    "target_digest": "8e5b9d8ff3186aa412b22a22e526c1ae8b11b06a0d2551ae82aa2e999d0aae62"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yupan Liu"
+    ],
+    "locator": "§1.4(b), printed p. 7 (PDF p. 9), the question beginning “Can the inequalities in Table 2 be tightened?” and specifically the proposed monotonicity. Definition 2.1, printed p. 8 (PDF p. 10), gives the binary Rényi entropy and its order-one limit. Theorem 3.5, printed p. 12 (PDF p. 14), is the comparison with order two.",
+    "path": "README.md",
+    "prior_credit": "Liu proposes the monotonicity in §1.4(b), supported there by numerical evidence, and proves the comparison with order two in Theorem 3.5. TrureTuring’s fixed Lean declaration D5.S3.Entropy.RenyiCombining.BinaryRenyiPowerMonotonicityRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7 refutes the universal monotonicity assertion on the positive orders distinct from one, using x = 1/17 and the orders 1/4 and 1/2. The restriction is sufficient to refute the assertion with the Shannon extension in Definition 2.1.",
+    "revision": "800b7099e7e548df87237ca11848c83509ba5161",
+    "sha256": "c5fe22791611c21ca589e995bce157093eead8f689322ebb22ae610b22f80242"
+  },
+  "source_digest": "c5fe22791611c21ca589e995bce157093eead8f689322ebb22ae610b22f80242",
+  "sources": {
+    "README.md": {
+      "sha256": "c5fe22791611c21ca589e995bce157093eead8f689322ebb22ae610b22f80242"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def liuBinaryRenyiEntropy (alpha x : ℝ) : ℝ :=\n  if alpha = 1 then Real.binEntropy x\n  else (1 / (1 - alpha)) * Real.log (x ^ alpha + (1 - x) ^ alpha)\n\nnoncomputable def liuPoweredBinaryRenyiEntropy (alpha x : ℝ) : ℝ :=\n  (liuBinaryRenyiEntropy alpha x / Real.log 2) ^ (2 / alpha)\n\ndef wishpool_target_prop : Prop :=\n  ∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ a b : ℝ,\n    0 < a → a < b →\n      liuPoweredBinaryRenyiEntropy a x ≤ liuPoweredBinaryRenyiEntropy b x\n",
+    "state": "preparing",
+    "target_digest": "8e5b9d8ff3186aa412b22a22e526c1ae8b11b06a0d2551ae82aa2e999d0aae62"
+  },
+  "target_id": "proposition"
+}

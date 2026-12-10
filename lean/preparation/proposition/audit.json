@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both x = 0 and x = 1 are included, and either order may equal one if the strict order conditions hold. Equal orders give reflexive comparisons.",
+      "clause": "domain",
+      "conclusion": "For every such x and ordered pair, the powered values must be compared in the nondecreasing direction. The domain clause specifies precisely those inputs.",
+      "definitions": "Set.Icc (0 : ℝ) 1 is the closed real unit interval for a binary probability. Both order variables have type ℝ.",
+      "dependencies": "Mathlib supplies real numbers, the closed interval Set.Icc, and real order relations. Domain membership and positivity are independent of the inequality under investigation.",
+      "hypotheses": "The requirements 0 < a and a < b entail 0 < b. The powered expression uses positive finite real orders and Definition 2.1 supplies order one.",
+      "nonvacuity": "For example, x = 1/2 and 0 < 1/4 < 1/2 satisfy all domain requirements, so there are admissible inputs.",
+      "quantifiers": "Liu asks about every fixed x in [0,1] and monotonicity as the order varies. Lean universally quantifies x and both real orders a and b.",
+      "scope_and_credit": "Liu’s §1.4(b), PDF page 9, quantifies every fixed x in [0,1]. This reading keeps that entire probability domain and the positive finite real order range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For x = 0 or 1 the positive-order entropy is zero because 0^alpha=0 and log 1=0. The Shannon branch uses the zero-product convention.",
+      "clause": "entropy-definition",
+      "conclusion": "The two branches give the binary Rényi entropy at the requested order, with the source’s Shannon entropy in the special case alpha = 1.",
+      "definitions": "Definition 2.1 gives ln(x^alpha+(1−x)^alpha)/(1−alpha) and the Shannon limit. Lean multiplies by the reciprocal of 1−alpha and uses Real.binEntropy at one.",
+      "dependencies": "Mathlib provides Real.log, real power operations, and Real.binEntropy. Their standard meanings implement the natural logarithm, powers, and Shannon boundary convention.",
+      "hypotheses": "The denominator in the non-one branch is nonzero. At an admissible x and positive order, at least one of x and 1−x is positive, so the logarithm argument is positive.",
+      "nonvacuity": "At x = 1/2 the entropy equals ln 2, and both the order-one branch and the other orders have admissible arguments.",
+      "quantifiers": "The entropy takes two real arguments alpha and x. The proposition applies it to every positive finite order and every probability in the closed unit interval.",
+      "scope_and_credit": "Yupan Liu gives both the entropy definition and its limiting case at order one in Definition 2.1, printed page 8. The frozen target includes both branches.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 and x = 1 the normalized entropy is zero and the positive exponent gives zero. At x = 1/2 the normalized value is one. Order one uses exponent two.",
+      "clause": "powered-entropy",
+      "conclusion": "This definition gives exactly the powered quantity in the question, with the order-specific exponent applied to the normalized Rényi entropy.",
+      "definitions": "The paper displays (H_alpha^R(x)/ln(2))^(2/alpha). Lean divides by Real.log 2 and applies the real exponent 2 / alpha to the entire quotient.",
+      "dependencies": "The definition uses liuBinaryRenyiEntropy together with Mathlib real logarithms and exponentiation. It assumes no comparison between distinct orders.",
+      "hypotheses": "Every order at which the target uses this expression is positive and finite. The order is nonzero and Real.log 2 is positive.",
+      "nonvacuity": "The fair binary probability x = 1/2 has normalized entropy one at all positive finite orders, giving meaningful admissible values of this expression.",
+      "quantifiers": "The function F is defined on real arguments alpha and x, and the target evaluates it at both orders for the same binary probability.",
+      "scope_and_credit": "The normalization and exponent are from Liu’s displayed expression in §1.4(b), PDF page 9, which proposes a generalization of Theorem 3.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim compares orders for both probability endpoints, the fair probability, and all other probabilities. It includes order one and reflexive equal-order comparisons.",
+      "clause": "nondecreasing-assertion",
+      "conclusion": "The goal requires F_a(x) ≤ F_b(x), the exact direction of nondecreasing monotonicity. The target is the affirmative statement whose negation may be verified.",
+      "definitions": "F_a and F_b are the definitions of powered binary Rényi entropy at the specified orders, including the Shannon branch when either order equals one.",
+      "dependencies": "The target uses the two explicit definitions and standard real order. The paper’s established order-two comparison motivates the question independently of the proof obligation.",
+      "hypotheses": "Membership in the closed unit interval and the strict order conditions are sufficient. Positivity of b follows from positivity of a and the strict order a<b.",
+      "nonvacuity": "The fixed upstream witness x = 1/17, a = 1/4 and b = 1/2 satisfies all hypotheses and gives a genuine strict order comparison.",
+      "quantifiers": "For each x, all real a,b satisfying 0 < a < b are compared. Strict order suffices because a comparison of a value with itself is reflexive.",
+      "scope_and_credit": "Liu poses the monotonicity in §1.4(b) on numerical evidence and proves the order-two comparison in Theorem 3.5. The fixed TrureTuring theorem gives a later disproof on positive non-one orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints have zero entropy and zero powered value at every positive order. The zero Shannon products give zero, and order one uses Real.binEntropy.",
+      "clause": "boundary-conventions",
+      "conclusion": "These conventions ensure the entropy and powered function agree with the source throughout the stated probability and order domain.",
+      "definitions": "Real.log is the natural logarithm, exponentiation with real exponents is real power, and Real.binEntropy is the binary Shannon entropy at order one.",
+      "dependencies": "Mathlib supplies standard natural-log, binary Shannon entropy and real-power operations, including their endpoint values. The target restricts use to the mathematically intended domain.",
+      "hypotheses": "Positive orders ensure the endpoint identity zero to a positive power. The closed probability interval keeps x and 1−x nonnegative.",
+      "nonvacuity": "An interior probability x=1/2 and the orders 1 and 2 give admissible arguments with no undefined denominator in the active entropy branches.",
+      "quantifiers": "The conventions apply to every positive finite real order and every real binary probability in [0,1], including the domain endpoints.",
+      "scope_and_credit": "The conventions unpack Liu’s Definition 2.1 and the displayed order-one limiting formula. This target retains the endpoints and the positive finite order range in §1.4(b).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d3e0bc70ae8882e44a3bf035472c241c9948fe2694a2393b6bfa6152c954c5c",
+  "repository": "lean4human/L4H-20261210-043357-F532-LiuPoweredBinaryRenyiMonotonicity",
+  "reviewer_operation": "site-review-T_xPmxtHtZ_XG-cYK9SNYkGwkCObmLNskBQ3BkwW8J0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Liu’s fixed paper §1.4(b) asks whether the normalized powered Rényi binary entropy is nondecreasing in the order for every fixed probability in the closed unit interval. Definition 2.1 supplies the entropy and its Shannon limit at one. The five clauses account for the probability and order domain, both entropy branches, normalization and exponent, universal inequality direction and endpoint conventions. Both decoded translations preserve the same mathematical content as the frozen manuscript. The broader Table 2 improvement question and the other questions in §1.4 have distinct scopes. The comparison against order two is Theorem 3.5 in v2. The target retains the affirmative assertion suitable for the existing disproof on the non-one subdomain.",
+  "source_digest": "c5fe22791611c21ca589e995bce157093eead8f689322ebb22ae610b22f80242",
+  "target_id": "proposition"
+}
